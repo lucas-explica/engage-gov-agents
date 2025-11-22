@@ -180,7 +180,7 @@ If any information type is not found in the document, explicitly state that it w
             url=url,
             information_found={
                 "raw_analysis": analysis_text,
-                "information_types": [info.dict() for info in information_types]
+                "information_types": [info.model_dump() for info in information_types]
             },
             metadata={
                 "model": self.model_name,

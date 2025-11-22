@@ -52,16 +52,20 @@ class DocumentFetcher(Toolkit):
             The extracted text content from the webpage
         """
         try:
-            # Set a user agent to avoid blocks
+            # Set a complete user agent to avoid blocks
             headers = {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
             }
             
             response = requests.get(url, headers=headers, timeout=30)
             response.raise_for_status()
             
-            # Parse HTML content
-            soup = BeautifulSoup(response.content, 'lxml')
+            # Parse HTML content with fallback parser
+            try:
+                soup = BeautifulSoup(response.content, 'lxml')
+            except Exception:
+                # Fallback to html.parser if lxml is not available
+                soup = BeautifulSoup(response.content, 'html.parser')
             
             # Remove script and style elements
             for script in soup(["script", "style"]):
